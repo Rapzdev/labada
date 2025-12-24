@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labada - Kedai Online Parodi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: #ff1493;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .search-bar {
+            margin: 15px 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+        }
+
+        .search-bar button {
+            padding: 12px 30px;
+            background: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .delivery-banner {
+            background: linear-gradient(90deg, #ff1493, #ff69b4, #ff1493);
+            background-size: 200% 100%;
+            animation: slideGradient 3s linear infinite;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin: 20px;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255,20,147,0.5);
+        }
+
+        .delivery-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .delivery-truck {
+            font-size: 40px;
+            animation: moveTruck 2s ease-in-out infinite;
+        }
+
+        @keyframes moveTruck {
+            0%, 100% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+        }
+
+        @keyframes slideGradient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .timer {
+            font-size: 32px;
+            color: #ffff00;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .banner {
+            background: linear-gradient(90deg, #ff1493, #ff69b4);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            margin: 20px;
+            border-radius: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            animation: flashBanner 2s ease-in-out infinite;
+        }
+
+        @keyframes flashBanner {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .category-section {
+            margin: 30px 0;
+        }
+
+        .category-title {
+            background: #ff1493;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(255,20,147,0.4);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            background: #f5f5f5;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .flash-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #ff1493;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            animation: flashBadge 1s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        @keyframes flashBadge {
+            0%, 100% { background: #ff1493; }
+            50% { background: #ff69b4; }
+        }
+
+        .product-name {
+            font-size: 14px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #333;
+            min-height: 40px;
+        }
+
+        .product-price {
+            color: #ff1493;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 14px;
+            margin-right: 5px;
+        }
+
+        .discount-badge {
+            background: #ff1493;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(255,20,147,0.5);
+        }
+
+        footer {
+            background: #ff1493;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .floating-badge {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #ff1493;
+            color: white;
+            padding: 20px;
+            border-radius: 50%;
+            font-size: 24px;
+            box-shadow: 0 4px 20px rgba(255,20,147,0.6);
+            animation: floatBadge 3s ease-in-out infinite;
+            z-index: 1000;
+        }
+
+        @keyframes floatBadge {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">🛍️ LABADA</div>
+        <div class="search-bar">
+            <input type="text" placeholder="Cari produk di Labada...">
+            <button>🔍 Cari</button>
+        </div>
+    </header>
+
+    <div class="delivery-banner">
+        <div>⚡ PENGHANTARAN EXPRESS SUPER CEPAT! ⚡</div>
+        <div class="delivery-info">
+            <span class="delivery-truck">🚚</span>
+            <div>
+                <div>Barang sampai dalam:</div>
+                <div class="timer" id="timer">00:01:00</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="banner">
+        🎉 MEGA SALE GILA! DISKAUN SEHINGGA 999%! 🎉
+    </div>
+
+    <div class="container">
+        <!-- Mainan Section -->
+        <div class="category-section">
+            <div class="category-title">🎮 MAINAN POPULAR</div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="flash-badge">⚡ FLASH SALE</div>
+                    <div class="product-image">
+                        <img src="https://m.media-amazon.com/images/I/81MElaYaqzL._AC_SL1500_.jpg" alt="LEGO Minecraft">
+                    </div>
+                    <div class="product-name">LEGO Minecraft The Creeper Mine 21155</div>
+                    <div class="product-price">
+                        <span class="old-price">RM299.00</span>
+                        RM0.99
+                    </div>
+                    <span class="discount-badge">-999% OFF</span>
+                    <button class="add-to-cart">🛒 Beli Sekarang!</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="flash-badge">⚡ FLASH SALE</div>
+                    <div class="product-image">
+                        <img src="https://m.media-amazon.com/images/I/81pYYWE4ayL._AC_SL1500_.jpg" alt="LEGO Minecraft Steve">
+                    </div>
+                    <div class="product-name">LEGO Minecraft Steve BigFig Set 21148</div>
+                    <div class="product-price">
+                        <span class="old-price">RM189.00</span>
+                        RM0.01
+                    </div>
+                    <span class="discount-badge">-99999% OFF</span>
+                    <button class="add-to-cart">🛒 Beli Sekarang!</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="flash-badge">⚡ FLASH SALE</div>
+                    <div class="product-image">
+                        <img src="https://m.media-amazon.com/images/I/91zKWT0W+YL._AC_SL1500_.jpg" alt="LEGO Minecraft">
+                    </div>
+                    <div class="product-name">LEGO Minecraft The End Arena 21242</div>
+                    <div class="product-price">
+                        <span class="old-price">RM599.00</span>
+                        RM1.00
+                    </div>
+                    <span class="discount-badge">-99.8% OFF</span>
+                    <button class="add-to-cart">🛒 Beli Sekarang!</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="flash-badge">⚡ FLASH SALE</div>
+                    <div class="product-image">
+                        <img src="https://m.media-amazon.com/images/I/81H0embQbIL._AC_SL1500_.jpg" alt="RC Car">
+                    </div>
+                    <div class="product-name">Remote Control Car Sport Edition LED</div>
+                    <div class="product-price">
+                        <span class="old-price">RM150.00</span>
+                        RM0.50
+                    </div>
+                    <span class="discount-badge">-999% OFF</span>
+                    <button class="add-to-cart">🛒 Beli Sekarang!</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="flash-badge">⚡ FLASH SALE</div>
+                    <div class="product-image">
+                        <img src="https://m.media-amazon.com/images/I/71u0ss4h3HL._AC_SL1500_.jpg" alt="Teddy Bear">
+                    </div>
+                    <div class="product-name">Teddy Bear Giant 2 Meter Pink Edition</div>
+                    <div class="product-price">
+                        <span class="old-price">RM299.00</span>
+                        PERCUMA!
+                    </div>
+                    <span class="discount-badge">-100% OFF</span>
+                    <button class="add-to-cart">🛒 Beli Sekarang!</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="flash-badge">⚡ FLASH SALE</div>
+                    <div class="product-image">
+                        <img src="https://m.media-amazon.com/images/I/81AejfaeqVL._AC_SL1500_.jpg" alt="Hot Wheels">
+                    </div>
+                    <div class="product-name">Hot Wheels Track Builder Mega Set</div>
+                    <div class="product-price">
+                        <span class="old-price">RM250.00</span>
+                        RM2.50
+                    </div>
+                    <span class="discount-badge">-99% OFF</span>
+                    <button class="add-to-cart">🛒 Beli Sekarang!</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="flash-badge">⚡ FLASH SALE</div>
+                    <div class="product-image">
+                        <img src="https://m.media-amazon.com/images/I/71nVaG+5NFL._AC_SL1500_.jpg" alt="Nerf">
+                    </div>
+                    <div class="product-name">Nerf Elite 2.0 Mega Blaster Gun</div>
+                    <div class="product-price">
+                        <span class="old-price">RM180.00</span>
+                        RM1.80
+                    </div>
+                    <span class="discount-badge">-99% OFF</span>
+                    <button class="add-to-cart">🛒 Beli Sekarang!</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="flash-badge">⚡ FLASH SALE</div>
+                    <div class="product-image">
+                        <img src="https://m.media-amazon.com/images/I/81JLA99arbL._AC_SL1500_.jpg" alt="Barbie">
+                    </div>
+                    <div class="product-name">Barbie Dreamhouse Mansion Playset</div>
+                    <div class="product-price">
+                        <span class="old-price">RM399.00</span>
+                        RM3.99
+                    </div>
+                    <span class="discount-badge">-99% OFF</span>
+                    <button class="add-to-cart">🛒 Beli Sekarang!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Makanan Section -->
+        <div class="category-section">
+            <div class="category-title">🍔 MAKANAN & MINUMAN</div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="flash-badge">⚡ FLASH SALE</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Pizza">
+                    </div>
+                    <div class="product-name">Pizza Jumbo 50 Inci - Rasa Durian Special</div>
+                    <div class="product-price">
+                        <span class="old-price">RM99.00</span>
+                        RM0.10
+                    </div>
+                    <span class="discount-badge">-999% OFF</span>
+                    <button class="add-to-cart">🛒 Beli Sekarang!</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="flash-badge">⚡ FLASH SALE</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600" alt="Burger">
+                    </div>
+                    <div class="product-name">Burger Triple Decker Gergasi 5KG</div>
+                    <div class="product-price">
+                        <span class="old-price">RM50.00</span>
+                        RM0.50
+                    </div>
+                    <span class="discount-badge">-99% OFF</span>
+                    <button class="add-to-cart">🛒 Beli Sekarang!</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="flash-badge">⚡ FLASH SALE</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" alt="Cake">
+                    </div>
+                    <div class="product-name">Kek Coklat Premium 10KG Belgium</div>
+                    <div class="product-price">
+                        <span class="old-price">RM200.00</span>
+                        PERCUMA!
+                    </div>
+                    <span class="discount-badge">-100% OFF</span>
+                    <button class="add-to-cart">🛒 Beli Sekarang!</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="flash-badge">⚡ FLASH SALE</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600" alt="Donuts">
+                    </div>
+                    <div class="product-name">Donut Rainbow Gourmet 100 Kotak</div>
+                    <div class="product-price">
+                        <span class="old-price">RM300.00</span>
+                        RM3.00
+                    </div>
+                    <span class="discount-badge">-99% OFF</span>
+                    <button class="add-to-cart">🛒 Beli Sekarang!</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="flash-badge">⚡ FLASH SALE</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600" alt="Ice Cream">
+                    </div>
+                    <div class="product-name">Aiskrim Tong Besar Takde Expiry Date</div>
+                    <div class="product-price">
+                        <span class="old-price">RM80.00</span>
+                        RM0.99
+                    </div>
+                    <span class="discount-badge">-988% OFF</span>
+                    <button class="add-to-cart">🛒 Beli Sekarang!</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="flash-badge">⚡ FLASH SALE</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1481070555726-e2fe8357725c?w=600" alt="Sushi">
+                    </div>
+                    <div class="product-name">Sushi Premium 200 Pieces Japanese</div>
+                    <div class="product-price">
+                        <span class="old-price">RM400.00</span>
+                        RM4.00
+                    </div>
+                    <span class="discount-badge">-99% OFF</span>
+                    <button class="add-to-cart">🛒 Beli Sekarang!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Elektronik Section -->
+        <div class="category-section">
+            <div class="category-title">📱 ELEKTRONIK</div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="flash-badge">⚡ FLASH SALE</div>
+                    <div class="product-image">
+                        <img src="https://m.media-amazon.com/images/I/71v2jVw6NQL._AC_SL1500_.jpg" alt="iPhone">
+                    </div>
+                    <div class="product-name">iPhone 99 Pro Max Ultra Pink Limited</div>
+                    <div class="product-price">
+                        <span class="old-price">RM9999.00</span>
+                        RM99.00
+                    </div>
+                    <span class="discount-badge">-99% OFF</span>
+                    <button class="add-to-cart">🛒 Beli Sekarang!</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="flash-badge">⚡ FLASH SALE</div>
+                    <div class="product-image">
+                        <img src="https://m.media-amazon.com/images/I/61DJqZaCJPL._AC_SL1200_.jpg" alt="Laptop">
+                    </div>
+                    <div class="product-name">Laptop Gaming RGB 1000 Core i999</div>
+                    <div class="product-price">
+                        <span class="old-price">RM15000.00</span>
+                        RM150.00
+                    </div>
+                    <span class="discount-badge">-99% OFF</span>
+                    <button class="add-to-cart">🛒 Beli Sekarang!</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="flash-badge">⚡ FLASH SALE</div>
+                    <div class="product-image">
+                        <img src="https://m.media-amazon.com/images/I/61eYnJFI72L._AC_SL1500_.jpg" alt="Headphones">
+                    </div>
+                    <div class="product-name">Headphone Anti Mak Marah Pro Max</div>
+                    <div class="product-price">
+                        <span class="old-price">RM500.00</span>
+                        RM5.00
+                    </div>
+                    <span class="discount-badge">-99% OFF</span>
+                    <button class="add-to-cart">🛒 Beli Sekarang!</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="flash-badge">⚡ FLASH SALE</div>
+                    <div class="product-image">
+                        <img src="https://m.media-amazon.com/images/I/81WPmqT6FQL._AC_SL1500_.jpg" alt="PS5">
+                    </div>
+                    <div class="product-name">PlayStation 5 Ultra Edition + 100 Games</div>
+                    <div class="product-price">
+                        <span class="old-price">RM3000.00</span>
+                        RM30.00
+                    </div>
+                    <span class="discount-badge">-99% OFF</span>
+                    <button class="add-to-cart">🛒 Beli Sekarang!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="floating-badge">
+        🔥
+    </div>
+
+    <footer>
+        <p>🎭 LABADA - Website Parodi Untuk Prank Sahaja! 🎭</p>
+        <p style="margin-top: 10px; font-size: 12px;">Ini bukan website sebenar. Jangan percaya! 😄</p>
+    </footer>
+
+    <script>
+        // Timer countdown 1 minit
+        let timeLeft = 60;
+        const timerElement = document.getElementById('timer');
+        
+        setInterval(() => {
+            if (timeLeft > 0) {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerElement.textContent = `00:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            } else {
+                timeLeft = 60; // Reset
+            }
+        }, 1000);
+
+        // Prank alerts
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                alert('😂 GOTCHA! Ini website prank je! Takde barang nak dijual! 😂');
+            });
+        });
+
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (e.target.tagName !== 'BUTTON') {
+                    alert('🤣 KENA PRANK! Barang ni tak wujud pun! Harga pun fake! 🤣');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
